@@ -1,0 +1,38 @@
+<script>
+const dados = JSON.parse(sessionStorage.getItem("dados"));
+const lista = document.getElementById("lista");
+
+const nomes = {
+  nome: "Nome",
+  sobrenome: "Sobrenome",
+  cpf: "CPF",
+  dataNascimento: "Data de nascimento",
+  telefone: "Telefone",
+  cep: "CEP",
+  endereco: "Endereço",
+  clinica: "Clínica",
+  especialidade: "Especialidade",
+  dataHora: "Data da consulta",
+  observacao: "Observação"
+};
+
+if (!dados) {
+  document.body.innerHTML = `
+    <div class="container mt-5">
+      <div class="alert alert-warning">
+        Nenhum agendamento encontrado.
+      </div>
+      <a href="/" class="btn btn-primary">Voltar</a>
+    </div>
+  `;
+} else {
+  for (let campo in dados) {
+    const item = document.createElement("li");
+    item.className = "list-group-item";
+    item.innerHTML = `<strong>${nomes[campo]}:</strong> ${dados[campo]}`;
+    lista.appendChild(item);
+  }
+
+  sessionStorage.removeItem("dados");
+}
+</script> 
